@@ -1,29 +1,24 @@
-"""Defend Your Weirdest Food Combo in One Line.
+#!/usr/bin/env python3
+"""Defend a weird food combo in one line.
 
-Writes one line defending a strange food pairing to /output/entry.txt
-(or $MAKEFUN_OUTPUT_DIR/entry.txt when set). Stdlib only, no network,
-no clock, no randomness: the same line every run.
+Writes a single defended line to /output/entry.txt: peanut butter,
+pickles and honey on toast, argued on flavour and texture contrast.
 """
 
 import os
 
-LINE = (
-    "A splash of soy sauce turns vanilla ice cream into salted caramel "
-    "that grew up in Tokyo \u2014 the cold makes the salt taste sweet, "
-    "and the umami makes the second spoonful inevitable."
+ENTRY = (
+    "Peanut butter, pickles and honey on toast: the sour crunch cuts "
+    "the cream, the honey sweet-talks the brine, and one bite turns "
+    "the dare into a habit."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    text = LINE.strip()
-    assert 1 <= len(text) <= 199, "line must be 1-199 characters"
-    assert text.strip(), "line must not be only whitespace"
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text + "\n")
-    os.chmod(path, 0o644)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    os.chmod("/output/entry.txt", 0o644)
 
 
 if __name__ == "__main__":
